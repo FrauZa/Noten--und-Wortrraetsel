@@ -306,15 +306,25 @@ class Notenmeister {
     }
 
     renderNotes(noteNames) {
+        // --- Scaling Logic ---
+        const scaleFactor = (this.mode === 1 || this.mode === 3 || this.mode === 4) ? 1.5 : 1.0;
+
         // Correctly clear using the raw 2D context
         const ctx2d = this.canvas.getContext('2d');
+        // Reset transform to identity matrix before clearing
+        ctx2d.setTransform(1, 0, 0, 1, 0, 0);
         ctx2d.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
         const width = Math.max(400, noteNames.length * 120);
-        this.renderer.resize(width, 200);
+
+        // Resize canvas to scaled dimensions
+        this.renderer.resize(width * scaleFactor, 200 * scaleFactor);
 
         // Re-get context after resize to be safe
         const context = this.renderer.getContext();
+
+        // Apply scaling to the context
+        context.scale(scaleFactor, scaleFactor);
 
         const stave = new this.VF.Stave(50, 40, width - 100);
         stave.addClef('treble').setContext(context).draw();
