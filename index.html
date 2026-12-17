@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notenmeister 🎵 | Tonhöhen & Worträtsel</title>
     <link rel="stylesheet" href="style.css">
-    <!-- VexFlow 4.2.3 CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
+    <!-- VexFlow 4.2.3 Lokal -->
+    <script src="vexflow.js"></script>
 </head>
+
 <body>
     <div class="container">
         <!-- Startbildschirm -->
         <div id="start-screen" class="active">
             <h1>Notenmeister 🎵</h1>
-            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Werde zum Musik-Profi! Wähle einen Modus, um zu starten.</p>
-            
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Werde zum Musik-Profi! Wähle einen Modus, um
+                zu starten.</p>
+
             <div class="menu-grid">
                 <div class="card" onclick="game.start(1)">
                     <span class="icon">🎹</span>
@@ -58,7 +61,8 @@
                 <canvas id="canvas"></canvas>
             </div>
 
-            <div id="puzzle-display" class="hidden" style="font-size: 2rem; margin-bottom: 1rem; letter-spacing: 0.5rem; font-weight: 800;">
+            <div id="puzzle-display" class="hidden"
+                style="font-size: 2rem; margin-bottom: 1rem; letter-spacing: 0.5rem; font-weight: 800;">
                 _ _ _ _
             </div>
 
@@ -76,7 +80,7 @@
             <h2 id="result-title">Gute Arbeit!</h2>
             <span id="result-score" class="score-display">15/20</span>
             <p id="result-feedback" class="feedback-text">Du bist auf einem guten Weg!</p>
-            
+
             <div class="button-area">
                 <button class="btn" onclick="game.reset()">Hauptmenü</button>
                 <button class="btn btn-secondary" onclick="window.location.reload()">Nochmal</button>
@@ -86,4 +90,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
